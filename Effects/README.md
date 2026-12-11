@@ -1,6 +1,6 @@
 # GGRendering Effects
 
-已发布的预览包为 `com.gonglei.ggframework.ggrendering.effects` **0.1.0-preview.1**。验收目标为 Unity 6000.3.13f1 和 Windows x64 Player。
+包名为 `com.gonglei.ggframework.ggrendering.effects`。当前开发和回归使用 Unity **6000.7.0f1**，并通过 Demo 的 Windows x64 Player 验证集成。包声明的最低 Unity 版本为 **6000.3**。
 
 ## 安装
 

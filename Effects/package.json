@@ -1,11 +1,12 @@
 {
   "name": "com.gonglei.ggframework.ggrendering.effects",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "displayName": "GGRendering Effects",
-  "description": "Scene-owned asynchronous particle playback and pooled instance lifetime for Unity.",
+  "description": "Pooled particle and sprite playback, camera effects, and full-screen overlays for Unity.",
   "unity": "6000.3",
   "dependencies": {
     "com.gonglei.ggframework.core": "0.4.0-preview.3",
-    "com.unity.modules.particlesystem": "1.0.0"
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0"
   }
 }

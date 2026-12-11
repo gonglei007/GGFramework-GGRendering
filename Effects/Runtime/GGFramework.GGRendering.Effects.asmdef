@@ -1,0 +1,7 @@
+{
+  "name": "GGFramework.GGRendering.Effects",
+  "rootNamespace": "GGFramework.GGRendering.Effects",
+  "references": [
+    "GGFramework.Core.Runtime"
+  ]
+}

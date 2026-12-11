@@ -1,0 +1,12 @@
+{
+  "name": "GGFramework.GGRendering.Effects.Tests",
+  "references": [
+    "GGFramework.GGRendering.Effects"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

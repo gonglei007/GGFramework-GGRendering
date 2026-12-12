@@ -23,10 +23,10 @@ namespace GGFramework.GGRendering.Effects
 
         private void Update()
         {
-            float progress = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - start) / duration));
+            float progress = EffectCurves.ClampedProgress(Time.unscaledTimeAsDouble - start, duration);
             transform.localScale = startScale * Mathf.Lerp(1, scaleMultiplier, Mathf.Sqrt(progress));
             var color = startColor;
-            color.a *= (1 - progress) * (1 - progress);
+            color.a *= EffectCurves.QuadraticFadeOut(progress);
             sprite.color = color;
         }
 

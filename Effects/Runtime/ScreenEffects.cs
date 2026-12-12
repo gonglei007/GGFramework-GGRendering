@@ -39,8 +39,8 @@ namespace GGFramework.GGRendering.Effects
         private void OnGUI()
         {
             if (!IsPlaying || Event.current.type != EventType.Repaint) return;
-            float t = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - start) / seconds));
-            float envelope = shape == Shape.Flash ? (1 - t) * (1 - t) : Mathf.Sin(Mathf.PI * t);
+            float t = EffectCurves.ClampedProgress(Time.unscaledTimeAsDouble - start, seconds);
+            float envelope = shape == Shape.Flash ? EffectCurves.QuadraticFadeOut(t) : EffectCurves.SinePulse(t);
             var color = tint;
             color.a *= Mathf.Clamp01(envelope);
             var previousColor = GUI.color;

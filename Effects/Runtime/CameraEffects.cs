@@ -61,7 +61,7 @@ namespace GGFramework.GGRendering.Effects
             {
                 float progress = (float)((now - zoomStart) / zoomSeconds);
                 if (progress >= 1) StopZoom();
-                else SetLens(restingSize * (1 - zoomFraction * Mathf.Sin(Mathf.PI * progress)));
+                else SetLens(restingSize * (1 - zoomFraction * EffectCurves.SinePulse(progress)));
             }
         }
 

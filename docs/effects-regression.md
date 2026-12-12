@@ -9,7 +9,7 @@
 | `effects-editmode` | 并发加载去重、回收复用、加载取消和迟到租约清理，以及失败后重试。 |
 | `effects-windows-d3d11` | 构建并运行 Windows x64 Mono Player，核对 Direct3D 11 设备、2D Sprite 的绘制和归池、闪光／暗角／淡出、覆盖层清除，以及透视相机在 `timeScale = 0` 时的震动、推近和复位。 |
 
-Player 使用可渲染窗口。验收脚本读取最终帧像素，检查特效对场景和屏幕空间 UGUI 的绘制。GitHub Actions 的 `results.json` 记录逐项断言和六张截帧及 Player 可执行文件的 SHA-256。完整 Unity 日志与截帧保存在本地验证输出中。
+Player 使用可渲染窗口。验收脚本等场景背景与 UGUI 标记达到预期颜色后再保存基准帧，以排除启动遮罩。随后读取最终帧像素，检查特效对场景和屏幕空间 UGUI 的绘制。GitHub Actions 的 `results.json` 记录逐项断言和六张截帧及 Player 可执行文件的 SHA-256。完整 Unity 日志与截帧保存在本地验证输出中。
 
 ## 本地复现
 

@@ -20,6 +20,7 @@ public static class EffectsCiBuild
 
         const BuildTarget target = BuildTarget.StandaloneWindows64;
         PlayerSettings.runInBackground = true;
+        PlayerSettings.colorSpace = ColorSpace.Gamma;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
         PlayerSettings.SetUseDefaultGraphicsAPIs(target, false);
         PlayerSettings.SetGraphicsAPIs(target, new[] { GraphicsDeviceType.Direct3D11 });

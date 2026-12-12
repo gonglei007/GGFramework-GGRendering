@@ -33,3 +33,9 @@ GitHub Actions 的实际作业使用与运行编号和尝试次数对应的一�
 - Windows x64 Mono Player 构建成功，D3D11 `16 / 16` 条断言通过。截帧验证了 2D Sprite、闪光、暗角、淡出和停止后的画面恢复。透视相机的视野角在自然结束、主动停止和禁用组件时均恢复。
 
 Effects `0.1.0-preview.2` 在 Unity `6000.3.13f1` 和 `6000.7.0f1` 的独立安装记录见 [历史发布说明](../CHANGELOG.md#010-preview2)。
+
+## 全屏效果实拍
+
+下图是 Unity `6000.7.0f1` 的独立 D3D11 Windows Player 在 `faebc30` 上生成的帧。左上是基线，右上是闪光，左下是暗角，右下是淡黑。基线右下的绿色方块是屏幕空间 UGUI 的对照元素。该次本地回归通过 4 项 Edit Mode 测试和 16 项 D3D11 Player 断言。
+
+![独立验收场景中的基线、红色闪光、红色暗角与淡黑对比](images/effects-d3d11-fullscreen-comparison.png)

@@ -34,6 +34,8 @@ playback.Stop();
 - 资源提供方应对加载失败完成任务并释放任何已获取的引用。GGResource Groups 可通过 `Listen(..., retain: true)` 持有引用，等异步读取成功后将监听句柄传入 `EffectPrefabLease`。可看 Demo 的命中特效页，示例使用本地 Resources 作为 Groups 的读取后端。
 - 要运行包的 Edit Mode 用例，在宿主项目安装 Unity Test Framework，把包名加入 `manifest.json` 顶层的 `testables`，再从 Unity Test Runner 执行。测试覆盖并发加载、实例复用、溢出销毁、旧句柄、加载失败重试、取消及迟到租约。
 
+[Prefab 租约与对象池流程图](../README.md#播放与资源生命周期)说明了宿主和播放组件的职责。Demo 的 [JSON 特效配方](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/visual-effects-showcase.md#特效配方)展示了如何在宿主配置资源和播放参数。
+
 ## 2D、摄像机和全屏特效
 
 | 类型 | 组件 | 用法 |

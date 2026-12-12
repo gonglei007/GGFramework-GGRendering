@@ -1,0 +1,75 @@
+{
+  "dependencies": {
+    "com.gonglei.ggframework.core": {
+      "version": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "7bb636fafc54521676da4e7ac08a7d98e4ad9876"
+    },
+    "com.gonglei.ggframework.ggrendering.effects": {
+      "version": "file:../../../Effects",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.gonglei.ggframework.core": "0.4.0-preview.3",
+        "com.unity.modules.particlesystem": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+      }
+    },
+    "com.unity.ext.nunit": {
+      "version": "2.1.1",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.test-framework": {
+      "version": "1.9.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.ext.nunit": "2.1.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
+    },
+    "com.unity.ugui": {
+      "version": "2.7.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+      }
+    },
+    "com.unity.modules.imageconversion": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.modules.imgui": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.modules.jsonserialize": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.modules.particlesystem": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.modules.ui": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {}
+    }
+  }
+}

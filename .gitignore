@@ -1,0 +1,9 @@
+/ci/EffectsHost/Library/
+/ci/EffectsHost/Logs/
+/ci/EffectsHost/Temp/
+/ci/EffectsHost/UserSettings/
+/ci/EffectsHost/Artifacts/
+/ci/EffectsHost/Assets/GeneratedEffectsCi.unity*
+/ci/EffectsHost/ProjectSettings/*
+!/ci/EffectsHost/ProjectSettings/ProjectVersion.txt
+/.ci-tools/

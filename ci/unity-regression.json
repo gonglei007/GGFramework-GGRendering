@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "unityVersion": "6000.7.0f1",
+  "repository": "gonglei007/GGFramework-GGRendering",
+  "projectPath": "ci/EffectsHost",
+  "stages": [
+    {
+      "name": "effects-editmode",
+      "kind": "nunit",
+      "platform": "EditMode",
+      "minimum": 4,
+      "graphics": false
+    },
+    {
+      "name": "effects-windows-d3d11",
+      "kind": "method",
+      "method": "EffectsCiBuild.Run",
+      "quit": true,
+      "graphics": true,
+      "reports": [
+        {
+          "source": "Artifacts/effects-d3d11.txt",
+          "minimum": 16,
+          "required": [
+            "PASS: D3D11 graphics device is active",
+            "PASS: Camera and UGUI marker render before effects",
+            "PASS: 2D sprite changes the rendered center pixel",
+            "PASS: Sprite expands and fades during playback",
+            "PASS: Stopping resets the sprite and returns it to the pool",
+            "PASS: Replaying reuses the same 2D instance",
+            "PASS: Flash covers the scene and UGUI marker",
+            "PASS: Vignette renders at the corners and keeps the center clear",
+            "PASS: Fade covers the scene and UGUI marker",
+            "PASS: Stopping the overlay restores the original pixels",
+            "PASS: Perspective shake and zoom run at timeScale zero",
+            "PASS: Perspective FOV and position restore at the end",
+            "PASS: Perspective zoom starts again",
+            "PASS: Perspective FOV restores on explicit stop",
+            "PASS: Perspective zoom is active before disabling",
+            "PASS: Perspective FOV restores on disable"
+          ],
+          "successHeader": true
+        }
+      ],
+      "producedFiles": [
+        "Artifacts/Player/EffectsCheck.exe",
+        "Artifacts/00-baseline.png",
+        "Artifacts/01-sprite.png",
+        "Artifacts/02-flash.png",
+        "Artifacts/03-vignette.png",
+        "Artifacts/04-fade.png",
+        "Artifacts/05-cleared.png"
+      ]
+    }
+  ]
+}

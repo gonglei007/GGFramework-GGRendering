@@ -3,6 +3,7 @@
 GGFramework 的渲染与场景特效模块。UPM 预览包 **GGRendering Effects** 提供粒子与 2D Sprite 播放、摄像机动效、全屏覆盖层，以及 Core 实例复用和场景卸载清理。
 
 - [Effects 安装和 API](Effects/README.md)
+- [Effects 回归验收](docs/effects-regression.md)
 - [Effects 0.1.0-preview.2 发布说明](CHANGELOG.md#010-preview2)
 - [GGFramework Core](https://github.com/gonglei007/GGFramework-Core)
 - [GGResource](https://github.com/gonglei007/GGFramework-GGResource)

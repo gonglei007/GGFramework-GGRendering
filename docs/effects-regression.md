@@ -6,8 +6,8 @@
 
 | 阶段 | 验收范围 |
 | --- | --- |
-| `effects-editmode` | 并发加载去重、回收复用、加载取消和迟到租约清理，以及失败后重试。 |
-| `effects-windows-d3d11` | 构建并运行 Windows x64 Mono Player，核对 Direct3D 11 设备、2D Sprite 的绘制和归池、闪光／暗角／淡出、覆盖层清除，以及透视相机在 `timeScale = 0` 时的震动、推近和复位。 |
+| `effects-editmode` | 并发加载去重、回收复用、加载取消和迟到租约清理，失败后重试、多租约释放失败、重复清理与组件销毁日志。 |
+| `effects-windows-d3d11` | 构建并运行 Windows x64 Mono Player，核对 Direct3D 11 设备、2D Sprite 的绘制和归池、闪光／暗角／淡出、覆盖层清除，以及透视相机在 `timeScale = 0` 时的震动、推近和复位。注入失败租约后检查其余租约的释放次数及下一帧的实例销毁结果。 |
 
 Player 使用可渲染窗口。验收脚本等场景背景与 UGUI 标记达到预期颜色后再保存基准帧，以排除启动遮罩。随后读取最终帧像素，检查特效对场景和屏幕空间 UGUI 的绘制。GitHub Actions 的 `results.json` 记录逐项断言和六张截帧及 Player 可执行文件的 SHA-256。完整 Unity 日志与截帧保存在本地验证输出中。
 
@@ -24,6 +24,13 @@ Player 使用可渲染窗口。验收脚本等场景背景与 UGUI 标记达到�
 GitHub Actions 的实际作业使用与运行编号和尝试次数对应的一次性 Windows runner。启动和清理流程见 [共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/blob/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci/README.md)。
 
 ## 验收记录
+
+### 2026-12-13 · 单项释放失败
+
+Unity `6000.7.0f1` 独立克隆本地回归通过两个阶段。包级 Edit Mode **6/6**，Windows x64 Mono Player（D3D11）**18/18**。
+
+- Edit Mode 同时注入两个释放异常，确认 `Clear()` 保留两个原始异常，正常租约仍释放一次，旧句柄失效，播放器能重新加载。另一个用例直接调用销毁回调，检查异常日志与后续释放。
+- Player 让活动实例的租约释放失败，检查另一个池的闲置实例仍被清理。重复调用 `Clear()` 后两份租约各释放一次，下一帧两类实例均已销毁。原有 2D、全屏及相机断言一并通过。
 
 ### 2026-12-12 · 首次接入共享回归
 

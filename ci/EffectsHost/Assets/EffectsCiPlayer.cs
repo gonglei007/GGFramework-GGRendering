@@ -144,8 +144,43 @@ public sealed class EffectsCiPlayer : MonoBehaviour
         camera.enabled = false;
         Require(Mathf.Abs(lens.fieldOfView - 61) < .01f, "Perspective FOV restores on disable");
         Time.timeScale = 1;
+        yield return VerifyCleanup(prefab);
         File.WriteAllLines(report, assertions);
         Application.Quit(0);
+    }
+
+    private sealed class LeaseProbe : IDisposable
+    {
+        public int Releases;
+        public Exception Failure;
+        public void Dispose()
+        {
+            Releases++;
+            if (Failure != null) throw Failure;
+        }
+    }
+
+    private IEnumerator VerifyCleanup(GameObject prefab)
+    {
+        var scope = new GameObject("Cleanup probe").AddComponent<EffectPlayer>();
+        var broken = new LeaseProbe { Failure = new InvalidOperationException("injected failure") };
+        var healthy = new LeaseProbe();
+        scope.Initialize(key => Task.FromResult(new EffectPrefabLease(prefab, key == "active" ? broken : healthy)));
+        var active = scope.PlayAsync("active", Vector3.zero, Quaternion.identity, 5).GetAwaiter().GetResult();
+        var stopped = scope.PlayAsync("idle", Vector3.zero, Quaternion.identity, 5).GetAwaiter().GetResult();
+        var playing = active.Instance;
+        var idle = stopped.Instance;
+        stopped.Stop();
+        AggregateException failure = null;
+        try { scope.Clear(); }
+        catch (AggregateException error) { failure = error; }
+        scope.Clear();
+        Require(failure?.InnerExceptions.Count == 1 && failure.InnerException == broken.Failure &&
+            broken.Releases == 1 && healthy.Releases == 1, "A failed lease does not block or repeat other releases");
+        yield return null;
+        Require(!active.IsPlaying && scope.ActiveCount == 0 && scope.CountIdle("idle") == 0 && !playing && !idle,
+            "Cleanup destroys active and idle instances despite a failed lease");
+        Destroy(scope.gameObject);
     }
 
     private static bool Matches(Color actual, Color expected) =>

@@ -8,7 +8,7 @@
       "name": "effects-editmode",
       "kind": "nunit",
       "platform": "EditMode",
-      "minimum": 4,
+      "minimum": 6,
       "graphics": false
     },
     {
@@ -20,7 +20,7 @@
       "reports": [
         {
           "source": "Artifacts/effects-d3d11.txt",
-          "minimum": 16,
+          "minimum": 18,
           "required": [
             "PASS: D3D11 graphics device is active",
             "PASS: Camera and UGUI marker render before effects",
@@ -37,7 +37,9 @@
             "PASS: Perspective zoom starts again",
             "PASS: Perspective FOV restores on explicit stop",
             "PASS: Perspective zoom is active before disabling",
-            "PASS: Perspective FOV restores on disable"
+            "PASS: Perspective FOV restores on disable",
+            "PASS: A failed lease does not block or repeat other releases",
+            "PASS: Cleanup destroys active and idle instances despite a failed lease"
           ],
           "successHeader": true
         }

@@ -175,40 +175,59 @@ namespace GGFramework.GGRendering.Effects
             active.RemoveAt(index);
             var instance = playback.Detach();
             if (!instance) return;
-            foreach (var particle in instance.GetComponentsInChildren<ParticleSystem>(true))
-                particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
-            instance.SetActive(false);
-            if (slot.Closed || slot.Pool.CountInactive >= maxIdle)
+            bool pooled = false;
+            try
             {
-                DestroyInstance(instance);
-                return;
+                foreach (var particle in instance.GetComponentsInChildren<ParticleSystem>(true))
+                    particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                instance.SetActive(false);
+                if (slot.Closed || slot.Pool.CountInactive >= maxIdle) return;
+                instance.transform.SetParent(storage, false);
+                slot.Pool.Release(instance);
+                pooled = true;
             }
-            instance.transform.SetParent(storage, false);
-            slot.Pool.Release(instance);
+            finally
+            {
+                if (!pooled) DestroyInstance(instance);
+            }
         }
 
         /// <summary>Stops all playbacks and releases loaded or pending effect pools.</summary>
+        /// <exception cref="AggregateException">One or more releases failed. All slots have been drained.</exception>
         public void Clear()
         {
             if (closing) return;
+            List<Exception> failures = null;
+            void Attempt(Action release)
+            {
+                try { release(); }
+                catch (Exception error) { (failures ??= new List<Exception>()).Add(error); }
+            }
+
             closing = true;
-            var ownedSlots = new List<Slot>(slots.Values);
-            slots.Clear();
-            foreach (var slot in ownedSlots) slot.Closed = true;
             try
             {
-                while (active.Count > 0) Return(active.Count - 1);
+                var ownedSlots = new List<Slot>(slots.Values);
+                slots.Clear();
+                foreach (var slot in ownedSlots) slot.Closed = true;
+                while (active.Count > 0)
+                    Attempt(() => Return(active.Count - 1));
+
                 foreach (var slot in ownedSlots)
                 {
                     while (slot.Pool?.CountInactive > 0)
-                        DestroyInstance(slot.Pool.Get());
-                    slot.Lease?.Dispose();
+                    {
+                        var instance = slot.Pool.Get();
+                        Attempt(() => DestroyInstance(instance));
+                    }
+                    if (slot.Lease != null) Attempt(slot.Lease.Dispose);
                 }
             }
             finally
             {
                 closing = false;
             }
+            if (failures != null) throw new AggregateException("Effect cleanup failed.", failures);
         }
 
         private static void DestroyInstance(GameObject instance)
@@ -221,7 +240,8 @@ namespace GGFramework.GGRendering.Effects
         private void OnDestroy()
         {
             destroyed = true;
-            Clear();
+            try { Clear(); }
+            catch (AggregateException error) { Debug.LogException(error, this); }
         }
     }
 }

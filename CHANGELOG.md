@@ -1,5 +1,9 @@
 # Effects 发布说明
 
+## 未发布
+
+- 修复某个 Prefab 租约释放失败时，后续实例和租约被跳过的问题。显式调用 `EffectPlayer.Clear()` 时，调用方可捕获 `AggregateException` 查看每个失败。组件销毁时由 Unity 日志记录异常。
+
 ## 0.1.0-preview.2
 
 - 新增 `SpritePulse`，在播放时放大并淡出 2D Sprite，归池时还原缩放与颜色。Sprite 与粒子 Prefab 可通过同一个 `EffectPlayer` 播放。

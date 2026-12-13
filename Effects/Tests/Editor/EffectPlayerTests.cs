@@ -14,7 +14,12 @@ namespace GGFramework.GGRendering.Effects.Tests
         private sealed class Reference : IDisposable
         {
             public int Releases;
-            public void Dispose() => Releases++;
+            public Exception Failure;
+            public void Dispose()
+            {
+                Releases++;
+                if (Failure != null) throw Failure;
+            }
         }
 
         private GameObject prefab;
@@ -126,6 +131,54 @@ namespace GGFramework.GGRendering.Effects.Tests
             var retry = Play();
             yield return Completed(retry);
             Assert.That(retry.Result.IsPlaying, Is.True);
+        }
+
+        [Test]
+        public void ClearReportsEveryFailureAfterDrainingAllSlotsAndAllowsReuse()
+        {
+            var first = new Reference { Failure = new InvalidOperationException("first") };
+            var second = new Reference { Failure = new InvalidOperationException("second") };
+            var healthy = new Reference();
+            var next = new Reference();
+            var leases = new System.Collections.Generic.Queue<Reference>(new[] { first, second, healthy, next });
+            player.Initialize(_ => Task.FromResult(new EffectPrefabLease(prefab, leases.Dequeue())));
+            var active = Play().Result;
+            var playing = active.Instance;
+            var stopped = player.PlayAsync("spark", Vector3.zero, Quaternion.identity, 2).Result;
+            var idle = stopped.Instance;
+            stopped.Stop();
+            var last = player.PlayAsync("dust", Vector3.zero, Quaternion.identity, 2).Result;
+
+            var error = Assert.Throws<AggregateException>(player.Clear);
+            CollectionAssert.AreEquivalent(new[] { first.Failure, second.Failure }, error.InnerExceptions);
+            Assert.That(playing == null && idle == null, Is.True);
+            Assert.That(active.IsPlaying || last.IsPlaying, Is.False);
+            Assert.That(player.ActiveCount, Is.Zero);
+            Assert.That(player.CountIdle("spark"), Is.Zero);
+            player.Clear();
+            var replacement = Play().Result;
+            active.Stop();
+            Assert.That(replacement.IsPlaying, Is.True);
+            player.Clear();
+            foreach (var lease in new[] { first, second, healthy, next })
+                Assert.That(lease.Releases, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void DestroyLogsCleanupFailureAndReleasesRemainingLeases()
+        {
+            var broken = new Reference { Failure = new InvalidOperationException("broken lease") };
+            var healthy = new Reference();
+            player.Initialize(key => Task.FromResult(new EffectPrefabLease(prefab, key == "hit" ? broken : healthy)));
+            Play().GetAwaiter().GetResult();
+            player.PlayAsync("dust", Vector3.zero, Quaternion.identity, 2).GetAwaiter().GetResult();
+            // Unity uses the innermost exception as the log message and the aggregate as its trace.
+            LogAssert.Expect(LogType.Exception, "InvalidOperationException: broken lease");
+            // Ordinary MonoBehaviours do not receive automatic destruction callbacks in Edit Mode.
+            typeof(EffectPlayer).GetMethod("OnDestroy",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(player, null);
+            Assert.That(broken.Releases, Is.EqualTo(1));
+            Assert.That(healthy.Releases, Is.EqualTo(1));
         }
 
         private Task<EffectPlayback> Play() => player.PlayAsync("hit", Vector3.one, Quaternion.identity, 2);

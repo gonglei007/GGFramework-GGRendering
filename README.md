@@ -8,6 +8,7 @@ GGFramework 的渲染与场景特效模块。UPM 预览包 **GGRendering Effects
 - [GGFramework Core](https://github.com/gonglei007/GGFramework-Core)
 - [GGResource](https://github.com/gonglei007/GGFramework-GGResource)
 - [GGFramework Demo](https://github.com/gonglei007/GGFramework-Demo)
+- [框架迭代计划与当前任务](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/project-milestone-backlog.md)
 
 ## 播放与资源生命周期
 

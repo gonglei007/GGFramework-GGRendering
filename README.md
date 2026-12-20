@@ -30,3 +30,10 @@ flowchart LR
 Demo 从 `EffectRecipes.json` 取得按钮、资源路径、时长、摄像机幅度和全屏颜色，再调用 Effects API。 [Demo 配方示例](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/visual-effects-showcase.md#特效配方) · [Effects 包接入](Effects/README.md)
 
 包负责特效实例的生命周期。项目可通过 GGResource 组织和加载 Prefab，通过资源租约把缓存引用交给 Effects，具体材质、Shader 和渲染管线由项目选择。
+
+## 自动化 Unity 回归与 CI
+
+[Effects 回归验收](docs/effects-regression.md)覆盖包级 Edit Mode 和 Windows D3D11 Player。运行前需准备可用的图形桌面。
+
+- 从已审查的 Demo 仓库根目录，按[一次性 Windows runner 使用说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动)运行 [Start-OneShotRunner.ps1](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/Start-OneShotRunner.ps1)。先用 `-ShowPaths` 预览 SSD 工作目录和 UPM 缓存，再指定 `-Repository gonglei007/GGFramework-GGRendering` 和 `-Commit`（本次运行在目标仓库的完整提交 SHA）。每轮结束后自动注销 runner，不安装服务或上传 Unity 许可证。
+- **CI 执行器**固定使用 [Demo `654ddfa`](https://github.com/gonglei007/GGFramework-Demo/tree/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci)。[本地复现与报告说明](https://github.com/gonglei007/GGFramework-Demo/blob/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci/README.md)与该版本对应。契约检查通过后，仍需核对目标提交的 Unity 作业及报告。

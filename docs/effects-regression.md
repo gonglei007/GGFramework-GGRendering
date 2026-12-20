@@ -21,7 +21,7 @@ Player 使用可渲染窗口。验收脚本等场景背景与 UGUI 标记达到�
   -UnityEditor 'E:/UnityEditors/6000.7.0f1/Editor/Unity.exe'
 ```
 
-GitHub Actions 的实际作业使用与运行编号和尝试次数对应的一次性 Windows runner。启动和清理流程见 [共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/blob/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci/README.md)。
+远端作业使用与运行编号和尝试次数对应的[一次性 Windows runner](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动)。从已审查的 Demo 仓库根目录启动，指定 `-Repository gonglei007/GGFramework-GGRendering` 和本仓目标提交的完整 SHA。
 
 ## 验收记录
 

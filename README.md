@@ -2,6 +2,10 @@
 
 GGFramework 的渲染与场景特效模块。UPM 预览包 **GGRendering Effects** 提供粒子与 2D Sprite 播放、摄像机动效、全屏覆盖层，以及 Core 实例复用和场景卸载清理。
 
+[![Effects v0.1.0-preview.2](https://img.shields.io/badge/Effects-v0.1.0--preview.2-2563eb)](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2)
+
+**[发布状态](https://github.com/gonglei007/GGFramework-Docs/blob/main/roadmap/package-status.md#ggrendering)**　Effects 已提供公开预览。Demo 固定到更新的 `1d0365a`，包含预览标签之后的资源释放修复。
+
 - [Effects 安装和 API](Effects/README.md)
 - [Effects 回归验收](docs/effects-regression.md)
 - [Effects 0.1.0-preview.2 发布说明](CHANGELOG.md#010-preview2)
